@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Vira Salma Maulidiyah</title>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABEL CSS & RESET --- */
+        :root {
+            --primary: #4F46E5; /* Indigo */
+            --primary-dark: #4338ca;
+            --secondary: #ec4899; /* Pink aksen */
+            --bg-body: #f9fafb;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER & NAVIGASI --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .hero-profession {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- ABOUT ME --- */
+        #about {
+            background-color: var(--bg-card);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--bg-body);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-label {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .about-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-list i {
+            color: var(--secondary);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .story-text {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- SKILLS --- */
+        #skills {
+            background-color: var(--bg-body);
+        }
+
+        .skills-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0; /* Animated later */
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* --- PORTFOLIO --- */
+        #portfolio {
+            background-color: var(--bg-card);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center; /* Untuk menengahkan item jika hanya ada satu */
+            max-width: 800px; /* Membatasi lebar grid agar tidak terlalu lebar saat ada 1 item */
+            margin: 0 auto; /* Menengahkan grid itu sendiri */
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #f3f4f6;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-year {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- EXPERIENCE --- */
+        #experience {
+            background-color: var(--bg-body);
+        }
+
+        .exp-card {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .exp-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            background: #e0e7ff;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .exp-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .exp-details .role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .exp-details .year {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- CONTACT --- */
+        #contact {
+            background-color: var(--bg-card);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info-item {
+            margin-bottom: 25px;
+        }
+
+        .contact-info-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info-item h4 i {
+            color: var(--primary);
+        }
+
+        .contact-info-item p {
+            color: var(--text-muted);
+            padding-left: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111827;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-social {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #9ca3af;
+        }
+
+        .footer-social:hover {
+            color: var(--primary);
+        }
+
+        .quote-box {
+            font-style: italic;
+            color: #d1d5db;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            right: 30px;
+            bottom: 30px;
+            font-size: 17px;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border-left: 5px solid #10b981; /* Green */
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-name {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0 0 0;
+                text-align: center;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .exp-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Vira<span style="color:var(--secondary)">.</span></div>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Saya</a></li>
+                    <li><a href="#skills">Keahlian</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#experience">Pengalaman</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HOME (BERANDA) -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="profile-img-container">
+                    <!-- FOTO PROFIL ASLI VIRA SALMA MAULIDIYAH -->
+                    <img src="https://z-cdn-media.chatglm.cn/files/c1048342-6c9d-4b53-a0b8-0a97878b2072.JPG?auth_key=1871568399-1602821a38bc4ba2b5c47e6800d4cf81-0-218de042f33bb2b8afad4858cf70148e" alt="Foto Profil Vira Salma Maulidiyah" class="profile-img">
+                </div>
+                <h1 class="hero-name">Vira Salma Maulidiyah</h1>
+                <p class="hero-profession">Microsoft Office | Microsoft Word</p>
+                <p class="hero-desc">
+                    Halo, aku Vira, lulusan SMAN 1 Jasinga. Aku punya kemampuan cukup di Microsoft Office dan sedikit menguasai Microsoft Word.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">Lihat Portofolio</a>
+                    <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT ME (TENTANG SAYA) -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-grid">
+                <!-- Biodata -->
+                <div class="about-card">
+                    <span class="about-label"><i class="fas fa-id-card"></i> Biodata Singkat</span>
+                    <ul class="about-list">
+                        <li><i class="fas fa-user"></i> Nama: Vira Salma Maulidiyah</li>
+                        <li><i class="fas fa-birthday-cake"></i> Umur: 17 Tahun 11 Bulan</li>
+                        <li><i class="fas fa-school"></i> Sekolah: SMAN 1 JASINGA</li>
+                    </ul>
+                    
+                    <span class="about-label" style="margin-top: 20px;"><i class="fas fa-bullseye"></i> Tujuan</span>
+                    <p style="font-style: italic; color: var(--text-muted);">
+                        "Terus belajar dan berkembang menjadi versi terbaik diri sendiri."
+                    </p>
+                </div>
+
+                <!-- Cerita & Minat -->
+                <div class="about-text">
+                    <div class="story-text">
+                        <span class="about-label">Cerita Saya</span>
+                        <p>
+                            Saya Vira Salma Maulidiyah, lulusan SMA yang memiliki minat besar dalam dunia literasi dan komunikasi. Saya senang mengeksplorasi ide-ide yang membantu saya mengasah kreativitas dalam bekerja. Saya adalah pribadi yang adaptif, senang belajar hal baru, dan bertekad untuk terus mengembangkan potensi diri di era digital demi memberikan dampak positif di lingkungan kerja.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <span class="about-label">Hobi & Minat</span>
+                        <div class="tags-container">
+                            <span class="tag">Literasi Digital</span>
+                            <span class="tag">Menulis Kreatif</span>
+                            <span class="tag">Desain Canva</span>
+                            <span class="tag">Komunikasi Bisnis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SKILLS (KEAHLIAN) -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Keahlian</h2>
+            <div class="skills-container">
+                <!-- Skill 1 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Microsoft Office</span>
+                        <span>Mahir</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Microsoft Word</span>
+                        <span>Sedang</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 65%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Desain Canva</span>
+                        <span>Dasar</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PORTOFOLIO / PROJECT (HANYA SATU ITEM) -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portofolio</h2>
+            <!-- Grid kini berada di tengah dan hanya menampung 1 item -->
+            <div class="portfolio-grid">
+                
+                <!-- Project 1: SERTIFIKAT -->
+                <div class="project-card">
+                    <img src="https://z-cdn-media.chatglm.cn/files/8a7044c8-a161-4337-8e86-775874d081e0.jpg?auth_key=1871568626-35695f7b9f504861a52f9f913c439fc9-0-0820a1b1ca083b055a3bd45be4b08660" alt="Sertifikat Seminar" class="project-img">
+                    <div class="project-content">
+                        <span class="project-year">2025</span>
+                        <h3 class="project-title">Seminar Dunia Kampus & IT</h3>
+                        <p class="project-desc">Peserta aktif dalam Seminar "Mengenal Dunia Kampus & Jurusan Teknologi Informasi" pada November 2025.</p>
+                        <a href="#" class="project-link">Lihat Detail <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Item lain sudah dihapus -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PENGALAMAN / PRESTASI -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Pengalaman</h2>
+            <div class="exp-card">
+                <div class="exp-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="exp-details">
+                    <h3>IPM (Ikatan Pelajar Muhammadiyah)</h3>
+                    <span class="role">Anggota Aktif</span>
+                    <p class="year"><i class="far fa-calendar-alt"></i> 2020 - 2021</p>
+                    <p style="margin-top: 10px; color: var(--text-muted);">Berkontribusi dalam kegiatan organisasi sekolah dan pengembangan karakter sesiwa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT (KONTAK) -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-wrapper">
+                <!-- Info Kontak -->
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <h4><i class="fas fa-envelope"></i> Email</h4>
+                        <p>salmavira771@gmail.com</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <h4><i class="fas fa-phone-alt"></i> Nomor HP</h4>
+                        <p>0857-8134-3812</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <h4><i class="fab fa-instagram"></i> Instagram</h4>
+                        <p>@xhevirr_4</p>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">
+                            Silakan isi formulir di samping untuk mengirim pesan langsung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Pesan -->
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama</label>
+                        <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>Vira Salma Maulidiyah</h3>
+            <a href="https://instagram.com/xhevirr-4" target="_blank" class="footer-social">@xhevirr-4</a>
+            
+            <div class="quote-box">
+                "Terus belajar untuk menjadi versi terbaik, karena setiap kata dan data punya cerita."
+            </div>
+            
+            <p style="font-size: 0.8rem; color: #6b7280; margin-top: 20px;">
+                Copyright © 2026 Vira Salma Maulidiyah
+            </p>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i> Pesan berhasil dikirim!
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. Contact Form Handling (Simulasi)
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+
+            // Mengambil nilai input (untuk simulasi)
+            const name = document.getElementById('name').value;
+            
+            // Menampilkan Toast Notification
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> Terima kasih, ${name}! Pesan terkirim.`;
+            toast.className = "toast show";
+
+            // Mengosongkan form
+            contactForm.reset();
+
+            // Menyembunyikan Toast setelah 3 detik
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        });
+
+        // 3. Simple Animation on Scroll (Progress Bars)
+        const skillsSection = document.getElementById('skills');
+        const progressBars = document.querySelectorAll('.progress-bar-fill');
+        let animated = false;
+
+        window.addEventListener('scroll', () => {
+            const sectionPos = skillsSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight / 1.3;
+
+            if(sectionPos < screenPos && !animated){
+                progressBars.forEach(bar => {
+                    // Keep the width defined in inline style, but could trigger animation class here
+                    // Currently the transition in CSS handles the visual growth
+                });
+                animated = true;
+            }
+        });
+    </script>
+</body>
+</html>
